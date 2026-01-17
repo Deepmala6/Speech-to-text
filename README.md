@@ -31,6 +31,38 @@ med-prescription-stt
 ├── .gitignore                 # Files to ignore in version control
 └── README.md                  # Project documentation
 ```
+STEP 1: Doctor Speaks
+        ↓
+        "Paracetamol five hundred milligrams twice daily"
+        
+STEP 2: Audio Recording (sounddevice)
+        ↓
+        Microphone captures sound at 16kHz, 10 seconds
+        Output: numpy array (float32) [-1.0 to 1.0]
+        
+STEP 3: Format Conversion (numpy)
+        ↓
+        Convert float32 to int16 (Vosk requirement)
+        [-1.0, 1.0] → [-32768, 32767]
+        
+STEP 4: Speech Recognition (Vosk/Kaldi)
+        ↓
+        Process audio through acoustic + language models
+        Extract features → Match patterns → Generate words
+        
+STEP 5: Result Parsing (JSON)
+        ↓
+        Vosk outputs JSON with recognized words
+        Extract text: "paracetamol five hundred milligrams..."
+        
+STEP 6: Post-Processing
+        ├─ Number Conversion: "five hundred" → "500"
+        ├─ Spelling Correction: "asprin" → "aspirin"
+        └─ Output: "paracetamol 500 milligrams twice daily"
+        
+STEP 7: Final Output
+        ↓
+        Ready for medical records / database
 
 ## Installation
 
