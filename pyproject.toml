@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "med-prescription-stt"
+version = "0.1.0"
+description = "A lightweight offline Speech-to-Text system for medical prescriptions using Vosk."
+authors = ["Your Name <your.email@example.com>"]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.7"
+vosk = "^0.3.30"
+sounddevice = "^0.4.1"
+librosa = "^0.8.1"
+numpy = "^1.21.0"
+psutil = "^5.8.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

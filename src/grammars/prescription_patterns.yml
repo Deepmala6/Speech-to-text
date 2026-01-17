@@ -1,0 +1,13 @@
+prescription_patterns:
+  - pattern: "prescribe {drug} {dosage} {frequency}"
+    description: "Recognizes a prescription format with drug name, dosage, and frequency."
+  - pattern: "give {drug} {dosage} {route}"
+    description: "Recognizes a prescription format with drug name, dosage, and route of administration."
+  - pattern: "dispense {quantity} of {drug}"
+    description: "Recognizes a prescription format indicating the quantity of a drug to dispense."
+  - pattern: "refill {drug} {quantity}"
+    description: "Recognizes a prescription format for refilling a specific drug."
+  - pattern: "take {dosage} of {drug} {frequency}"
+    description: "Recognizes a prescription format for taking a specific dosage of a drug at a certain frequency."
+  - pattern: "stop {drug}"
+    description: "Recognizes a command to stop taking a specific drug."

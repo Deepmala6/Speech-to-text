@@ -1,0 +1,12 @@
+performance:
+  enable_logging: true
+  log_level: DEBUG
+  metrics_collection: true
+
+resources:
+  audio_sample_rate: 16000
+  max_audio_duration: 30  # seconds
+  model_path: "path/to/vosk/model"
+  grammar_files:
+    - "src/grammars/drug_terminology.txt"
+    - "src/grammars/prescription_patterns.yml"
